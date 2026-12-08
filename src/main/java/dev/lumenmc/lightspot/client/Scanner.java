@@ -98,7 +98,15 @@ public final class Scanner {
 		}
 
 		ticks = 0;
-		Snapshot snapshot = capture(level, mc.player.blockPosition(), config);
+		int[] range = Snapshot.yRange(mc.player.getBlockY(), config.blocksBelow, config.blocksAbove, level.getMinY(),
+				level.getMaxY());
+
+		if (range == null) {
+			state = null;
+			return;
+		}
+
+		Snapshot snapshot = capture(level, mc.player.blockPosition(), config, range[0], range[1]);
 		int levelOut = emission;
 		String name = held ? source.getHoverName().getString() : null;
 		int px = mc.player.getBlockX();
@@ -129,10 +137,8 @@ public final class Scanner {
 		});
 	}
 
-	private static Snapshot capture(ClientLevel level, BlockPos center, LumenLightSpotConfig config) {
+	private static Snapshot capture(ClientLevel level, BlockPos center, LumenLightSpotConfig config, int minY, int maxY) {
 		int r = config.radius;
-		int minY = Math.max(level.getMinY(), center.getY() - config.blocksBelow);
-		int maxY = Math.min(level.getMaxY(), center.getY() + config.blocksAbove);
 		int w = 2 * r + 1;
 		int h = maxY - minY + 1;
 		Snapshot s = new Snapshot(center.getX() - r, minY, center.getZ() - r, w, h, w);

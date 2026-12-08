@@ -35,6 +35,16 @@ public final class Snapshot {
 		this.flags = new byte[n];
 	}
 
+	/**
+	 * The levels to scan around {@code centerY}, as {min, max} inclusive, clamped to the world.
+	 * Null when the whole box is outside it (flying above the build limit, or in the void).
+	 */
+	public static int[] yRange(int centerY, int below, int above, int worldMin, int worldMax) {
+		int min = Math.max(worldMin, centerY - below);
+		int max = Math.min(worldMax, centerY + above);
+		return max < min ? null : new int[] {min, max};
+	}
+
 	public int size() {
 		return w * h * d;
 	}

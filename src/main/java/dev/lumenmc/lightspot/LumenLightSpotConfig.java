@@ -20,7 +20,6 @@ public final class LumenLightSpotConfig {
 	}
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("lumenlightspot.json");
 	private static LumenLightSpotConfig instance;
 
 	public Mode mode = Mode.HOLDING;
@@ -59,47 +58,63 @@ public final class LumenLightSpotConfig {
 
 	public static LumenLightSpotConfig get() {
 		if (instance == null) {
-			instance = load();
+			instance = load(path());
 		}
 
 		return instance;
 	}
 
+	private static Path path() {
+		return FabricLoader.getInstance().getConfigDir().resolve("lumenlightspot.json");
+	}
+
 	public void save() {
+		save(path());
+	}
+
+	private void save(Path file) {
 		try {
-			Files.createDirectories(FILE.getParent());
-			Files.writeString(FILE, GSON.toJson(this), StandardCharsets.UTF_8);
+			Files.createDirectories(file.getParent());
+			Files.writeString(file, GSON.toJson(this), StandardCharsets.UTF_8);
 		} catch (IOException e) {
-			LumenLightSpotClient.LOGGER.warn("Could not save {}", FILE, e);
+			LumenLightSpotClient.LOGGER.warn("Could not save {}", file, e);
 		}
 	}
 
-	private static LumenLightSpotConfig load() {
+	static LumenLightSpotConfig load(Path file) {
 		LumenLightSpotConfig config = new LumenLightSpotConfig();
+		boolean readable = true;
 
 		try {
 			// Renamed from LightSpot: copy the old config once, the old file stays.
-			if (ConfigMigration.migrate(FILE.resolveSibling("lightspot.json"), FILE)) {
-				LumenLightSpotClient.LOGGER.info("Copied lightspot.json to {}", FILE.getFileName());
+			if (ConfigMigration.migrate(file.resolveSibling("lightspot.json"), file)) {
+				LumenLightSpotClient.LOGGER.info("Copied lightspot.json to {}", file.getFileName());
 			}
 		} catch (IOException e) {
 			LumenLightSpotClient.LOGGER.warn("Could not migrate the old config", e);
 		}
 
-		if (Files.isRegularFile(FILE)) {
+		if (Files.isRegularFile(file)) {
 			try {
-				LumenLightSpotConfig read = GSON.fromJson(Files.readString(FILE, StandardCharsets.UTF_8), LumenLightSpotConfig.class);
+				LumenLightSpotConfig read = GSON.fromJson(Files.readString(file, StandardCharsets.UTF_8), LumenLightSpotConfig.class);
 
 				if (read != null) {
 					config = read;
 				}
 			} catch (IOException | RuntimeException e) {
-				LumenLightSpotClient.LOGGER.warn("Could not read {}, using defaults", FILE, e);
+				LumenLightSpotClient.LOGGER.warn("Could not read {}, using defaults (copy kept as .broken)", file, e);
+				ConfigMigration.keepBroken(file);
+				readable = false;
 			}
 		}
 
 		config.sanitise();
-		config.save();
+
+		// Never write defaults over a file the player still has to fix.
+		if (readable) {
+			config.save(file);
+		}
+
 		return config;
 	}
 
@@ -115,6 +130,9 @@ public final class LumenLightSpotConfig {
 		defaultLevel = Math.clamp(defaultLevel, 1, 15);
 		insideDepth = Math.clamp(insideDepth, 0, 12);
 		daySkyLight = Math.clamp(daySkyLight, 1, 15);
+		// NaN survives clamp, and Gson refuses to write it.
+		tileOpacity = Float.isNaN(tileOpacity) ? 0.35f : tileOpacity;
+		lineWidth = Float.isNaN(lineWidth) ? 2.0f : lineWidth;
 		tileOpacity = Math.clamp(tileOpacity, 0.05f, 1.0f);
 		lineWidth = Math.clamp(lineWidth, 0.5f, 8.0f);
 		gridRadius = Math.clamp(gridRadius, 2, 32);

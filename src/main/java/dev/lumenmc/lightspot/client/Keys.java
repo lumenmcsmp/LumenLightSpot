@@ -36,7 +36,7 @@ public final class Keys {
 			config.save();
 
 			if (mc.player != null) {
-				mc.player.sendOverlayMessage(Component.translatable("lumenlightspot.mode_changed", Component.translatable("lumenlightspot.mode." + config.mode.name().toLowerCase())));
+				mc.player.sendOverlayMessage(Component.translatable("lumenlightspot.mode_changed", Component.translatable("lumenlightspot.mode." + config.mode.name().toLowerCase(java.util.Locale.ROOT))));
 			}
 		}
 

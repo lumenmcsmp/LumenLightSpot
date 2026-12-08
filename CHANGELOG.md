@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2
+- Fix: crash when the overlay was on far above the build limit (elytra) or deep in the void
+- An unreadable `config/lumenlightspot.json` is no longer replaced with the defaults on start (copy kept as `.broken`); `NaN` values no longer crash
+- With suggested spots off, the info text no longer says that no single light helps
+- Mode message says LumenLightSpot
+
 ## 0.3.1
 - Keybinds are now unbound by default; assign them in Controls
 

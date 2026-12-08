@@ -6,7 +6,7 @@
   "lumenlightspot.mode.holding": "al sostener una luz",
   "lumenlightspot.mode.always": "siempre activo",
   "lumenlightspot.mode.off": "apagado",
-  "lumenlightspot.mode_changed": "LightSpot: %s",
+  "lumenlightspot.mode_changed": "LumenLightSpot: %s",
   "lumenlightspot.hud.holding": "Sostenés %s (luz %s)",
   "lumenlightspot.hud.planning": "Planificando para una luz de %s",
   "lumenlightspot.hud.light": "Luz acá: bloque %s, cielo %s",

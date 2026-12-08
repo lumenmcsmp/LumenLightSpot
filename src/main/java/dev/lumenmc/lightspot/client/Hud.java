@@ -47,6 +47,10 @@ public final class Hud {
 
 		y = line(graphics, mc, Component.translatable("lumenlightspot.hud.dark", plan.dark(), plan.tiles()), y, GREY);
 
+		if (!config.showSuggestions) {
+			return;
+		}
+
 		if (plan.spots().isEmpty()) {
 			line(graphics, mc, Component.translatable("lumenlightspot.hud.no_spot"), y, GREY);
 			return;

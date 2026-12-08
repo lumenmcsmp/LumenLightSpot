@@ -6,7 +6,7 @@
   "lumenlightspot.mode.holding": "holding a light",
   "lumenlightspot.mode.always": "always on",
   "lumenlightspot.mode.off": "off",
-  "lumenlightspot.mode_changed": "LightSpot: %s",
+  "lumenlightspot.mode_changed": "LumenLightSpot: %s",
   "lumenlightspot.hud.holding": "Holding %s (light %s)",
   "lumenlightspot.hud.planning": "Planning for a light of %s",
   "lumenlightspot.hud.light": "Light here: block %s, sky %s",
