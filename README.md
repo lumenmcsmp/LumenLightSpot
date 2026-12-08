@@ -2,7 +2,7 @@
 
 ![LumenLightSpot](docs/thumbnail.png)
 
-**Report issues to:** https://github.com/lumenmcsmp/LightSpot/issues
+**Report issues to:** https://github.com/lumenmcsmp/LumenLightSpot/issues
 
 A client-side light overlay for Minecraft 26.3 (Fabric, Java 25) that answers one question: where does the next torch go?
 

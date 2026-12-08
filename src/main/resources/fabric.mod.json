@@ -3,14 +3,14 @@
 	"id": "lumenlightspot",
 	"version": "${version}",
 	"name": "LumenLightSpot",
-	"description": "A light overlay that tells you where to put the next torch. Hold a torch or lantern and it shows the dark spots where mobs can spawn, the best places to light them with the fewest torches, and the light level you stand in. Client-side only.\n\nIdea inspired by Lighty (Apache-2.0). Report issues to: https://github.com/lumenmcsmp/LightSpot/issues",
+	"description": "A light overlay that tells you where to put the next torch. Hold a torch or lantern and it shows the dark spots where mobs can spawn, the best places to light them with the fewest torches, and the light level you stand in. Client-side only.\n\nIdea inspired by Lighty (Apache-2.0). Report issues to: https://github.com/lumenmcsmp/LumenLightSpot/issues",
 	"authors": [
 		"LumenMC"
 	],
 	"contact": {
-		"homepage": "https://github.com/lumenmcsmp/LightSpot",
-		"sources": "https://github.com/lumenmcsmp/LightSpot",
-		"issues": "https://github.com/lumenmcsmp/LightSpot/issues"
+		"homepage": "https://github.com/lumenmcsmp/LumenLightSpot",
+		"sources": "https://github.com/lumenmcsmp/LumenLightSpot",
+		"issues": "https://github.com/lumenmcsmp/LumenLightSpot/issues"
 	},
 	"license": "MIT",
 	"environment": "client",
