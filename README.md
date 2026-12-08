@@ -24,9 +24,11 @@ If the dark zone is shallower than that, the deepest tile of it is used. If noth
 
 ## Use
 
-- `G` cycles the mode: only while holding a light (default), always on, off.
+- The cycle-mode key (assign it in Controls; keybinds are unbound by default) cycles the mode: only while holding a light (default), always on, off.
 - The settings are in Mod Menu (optional), or bind **Open settings** in Controls.
 - Everything is also in `config/lumenlightspot.json`: scan radius, grid radius, how far into the dark the light goes, colours, and so on.
+
+Keybinds are now unbound by default; assign them in Controls.
 
 ## Limits
 

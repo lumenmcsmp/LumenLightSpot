@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1
+- Keybinds are now unbound by default; assign them in Controls
+
 ## 0.3.0
 - Renamed from LightSpot to LumenLightSpot. Mod id is now `lumenlightspot`, package `dev.lumenmc.lightspot`, jar `lumenlightspot-<version>+26.3.jar`. Remove the old `lightspot` jar when you install this one.
 - Config moved to `config/lumenlightspot.json`. The old `config/lightspot.json` is copied once on first start and left in place.

@@ -16,7 +16,7 @@ public final class Keys {
 			KeyMapping.Category.register(Identifier.fromNamespaceAndPath(LumenLightSpotClient.MOD_ID, "main"));
 
 	private static final KeyMapping CYCLE = KeyMappingHelper.registerKeyMapping(
-			new KeyMapping("key.lumenlightspot.cycle", InputConstants.Type.KEYBOARD, InputConstants.KEY_G, CATEGORY));
+			new KeyMapping("key.lumenlightspot.cycle", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), CATEGORY));
 	private static final KeyMapping SETTINGS = KeyMappingHelper.registerKeyMapping(
 			new KeyMapping("key.lumenlightspot.settings", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(),
 					CATEGORY));
