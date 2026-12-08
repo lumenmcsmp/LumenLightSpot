@@ -1,4 +1,4 @@
-package dev.leivur.lightspot.client.gui;
+package dev.lumenmc.lightspot.client.gui;
 
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;

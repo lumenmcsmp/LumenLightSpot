@@ -1,8 +1,8 @@
-package dev.leivur.lightspot.client;
+package dev.lumenmc.lightspot.client;
 
-import dev.leivur.lightspot.LightSpotConfig;
-import dev.leivur.lightspot.model.Planner;
-import dev.leivur.lightspot.model.Snapshot;
+import dev.lumenmc.lightspot.LumenLightSpotConfig;
+import dev.lumenmc.lightspot.model.Planner;
+import dev.lumenmc.lightspot.model.Snapshot;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import net.minecraft.client.Minecraft;
@@ -25,7 +25,7 @@ public final class Scanner {
 	private static final int PERIOD = 10;
 
 	private static final ExecutorService WORKER = Executors.newSingleThreadExecutor(r -> {
-		Thread t = new Thread(r, "lightspot-planner");
+		Thread t = new Thread(r, "lumenlightspot-planner");
 		t.setDaemon(true);
 		return t;
 	});
@@ -60,10 +60,10 @@ public final class Scanner {
 	}
 
 	public static void tick(Minecraft mc) {
-		LightSpotConfig config = LightSpotConfig.get();
+		LumenLightSpotConfig config = LumenLightSpotConfig.get();
 		ClientLevel level = mc.level;
 
-		if (mc.player == null || level == null || config.mode == LightSpotConfig.Mode.OFF) {
+		if (mc.player == null || level == null || config.mode == LumenLightSpotConfig.Mode.OFF) {
 			state = null;
 			return;
 		}
@@ -80,7 +80,7 @@ public final class Scanner {
 
 		boolean held = emission > 0;
 
-		if (!held && config.mode == LightSpotConfig.Mode.HOLDING) {
+		if (!held && config.mode == LumenLightSpotConfig.Mode.HOLDING) {
 			state = null;
 			return;
 		}
@@ -122,14 +122,14 @@ public final class Scanner {
 				Planner.Result plan = Planner.plan(snapshot, suggest ? levelOut : 0, inside, px, py, pz, keepFinal);
 				state = new State(plan, snapshot, levelOut, name, held);
 			} catch (RuntimeException e) {
-				dev.leivur.lightspot.LightSpotClient.LOGGER.warn("Planning failed", e);
+				dev.lumenmc.lightspot.LumenLightSpotClient.LOGGER.warn("Planning failed", e);
 			} finally {
 				busy = false;
 			}
 		});
 	}
 
-	private static Snapshot capture(ClientLevel level, BlockPos center, LightSpotConfig config) {
+	private static Snapshot capture(ClientLevel level, BlockPos center, LumenLightSpotConfig config) {
 		int r = config.radius;
 		int minY = Math.max(level.getMinY(), center.getY() - config.blocksBelow);
 		int maxY = Math.min(level.getMaxY(), center.getY() + config.blocksAbove);

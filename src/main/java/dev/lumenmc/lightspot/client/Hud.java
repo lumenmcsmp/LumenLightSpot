@@ -1,7 +1,7 @@
-package dev.leivur.lightspot.client;
+package dev.lumenmc.lightspot.client;
 
-import dev.leivur.lightspot.LightSpotConfig;
-import dev.leivur.lightspot.model.Planner;
+import dev.lumenmc.lightspot.LumenLightSpotConfig;
+import dev.lumenmc.lightspot.model.Planner;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -21,7 +21,7 @@ public final class Hud {
 
 	public static void render(GuiGraphicsExtractor graphics, DeltaTracker delta) {
 		Minecraft mc = Minecraft.getInstance();
-		LightSpotConfig config = LightSpotConfig.get();
+		LumenLightSpotConfig config = LumenLightSpotConfig.get();
 		Scanner.State state = Scanner.state();
 
 		if (!config.showHud || state == null || mc.player == null || mc.level == null || mc.gui.hud.isHidden()
@@ -36,19 +36,19 @@ public final class Hud {
 		int y = 4;
 
 		y = line(graphics, mc, state.held()
-				? Component.translatable("lightspot.hud.holding", state.sourceName(), state.level())
-				: Component.translatable("lightspot.hud.planning", state.level()), y, WHITE);
-		y = line(graphics, mc, Component.translatable("lightspot.hud.light", block, sky), y, block == 0 ? RED : GREY);
+				? Component.translatable("lumenlightspot.hud.holding", state.sourceName(), state.level())
+				: Component.translatable("lumenlightspot.hud.planning", state.level()), y, WHITE);
+		y = line(graphics, mc, Component.translatable("lumenlightspot.hud.light", block, sky), y, block == 0 ? RED : GREY);
 
 		if (plan.dark() == 0) {
-			line(graphics, mc, Component.translatable("lightspot.hud.all_safe", plan.tiles()), y, GREEN);
+			line(graphics, mc, Component.translatable("lumenlightspot.hud.all_safe", plan.tiles()), y, GREEN);
 			return;
 		}
 
-		y = line(graphics, mc, Component.translatable("lightspot.hud.dark", plan.dark(), plan.tiles()), y, GREY);
+		y = line(graphics, mc, Component.translatable("lumenlightspot.hud.dark", plan.dark(), plan.tiles()), y, GREY);
 
 		if (plan.spots().isEmpty()) {
-			line(graphics, mc, Component.translatable("lightspot.hud.no_spot"), y, GREY);
+			line(graphics, mc, Component.translatable("lumenlightspot.hud.no_spot"), y, GREY);
 			return;
 		}
 
@@ -56,7 +56,7 @@ public final class Hud {
 
 		for (Planner.Spot spot : plan.spots()) {
 			double dist = Math.sqrt(mc.player.distanceToSqr(spot.x() + 0.5, spot.y() + 0.5, spot.z() + 0.5));
-			y = line(graphics, mc, Component.translatable("lightspot.hud.spot", rank++, spot.x(), spot.y(), spot.z(),
+			y = line(graphics, mc, Component.translatable("lumenlightspot.hud.spot", rank++, spot.x(), spot.y(), spot.z(),
 					(int) Math.round(dist), spot.gain()), y, rank == 2 ? GREEN : GREY);
 		}
 	}

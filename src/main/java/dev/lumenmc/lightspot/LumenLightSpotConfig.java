@@ -1,4 +1,4 @@
-package dev.leivur.lightspot;
+package dev.lumenmc.lightspot;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -8,20 +8,20 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import net.fabricmc.loader.api.FabricLoader;
 
-/** All settings, in {@code config/lightspot.json}. */
-public final class LightSpotConfig {
+/** All settings, in {@code config/lumenlightspot.json}. */
+public final class LumenLightSpotConfig {
 	/** When the overlay shows. */
 	public enum Mode {
 		/** Only while a light source is in either hand. */
 		HOLDING,
-		/** Always, planning for {@link LightSpotConfig#defaultLevel} when nothing is held. */
+		/** Always, planning for {@link LumenLightSpotConfig#defaultLevel} when nothing is held. */
 		ALWAYS,
 		OFF
 	}
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("lightspot.json");
-	private static LightSpotConfig instance;
+	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("lumenlightspot.json");
+	private static LumenLightSpotConfig instance;
 
 	public Mode mode = Mode.HOLDING;
 
@@ -57,7 +57,7 @@ public final class LightSpotConfig {
 	public String spotColor = "#4AE3FF";
 	public String coveredColor = "#34C759";
 
-	public static LightSpotConfig get() {
+	public static LumenLightSpotConfig get() {
 		if (instance == null) {
 			instance = load();
 		}
@@ -70,22 +70,31 @@ public final class LightSpotConfig {
 			Files.createDirectories(FILE.getParent());
 			Files.writeString(FILE, GSON.toJson(this), StandardCharsets.UTF_8);
 		} catch (IOException e) {
-			LightSpotClient.LOGGER.warn("Could not save {}", FILE, e);
+			LumenLightSpotClient.LOGGER.warn("Could not save {}", FILE, e);
 		}
 	}
 
-	private static LightSpotConfig load() {
-		LightSpotConfig config = new LightSpotConfig();
+	private static LumenLightSpotConfig load() {
+		LumenLightSpotConfig config = new LumenLightSpotConfig();
+
+		try {
+			// Renamed from LightSpot: copy the old config once, the old file stays.
+			if (ConfigMigration.migrate(FILE.resolveSibling("lightspot.json"), FILE)) {
+				LumenLightSpotClient.LOGGER.info("Copied lightspot.json to {}", FILE.getFileName());
+			}
+		} catch (IOException e) {
+			LumenLightSpotClient.LOGGER.warn("Could not migrate the old config", e);
+		}
 
 		if (Files.isRegularFile(FILE)) {
 			try {
-				LightSpotConfig read = GSON.fromJson(Files.readString(FILE, StandardCharsets.UTF_8), LightSpotConfig.class);
+				LumenLightSpotConfig read = GSON.fromJson(Files.readString(FILE, StandardCharsets.UTF_8), LumenLightSpotConfig.class);
 
 				if (read != null) {
 					config = read;
 				}
 			} catch (IOException | RuntimeException e) {
-				LightSpotClient.LOGGER.warn("Could not read {}, using defaults", FILE, e);
+				LumenLightSpotClient.LOGGER.warn("Could not read {}, using defaults", FILE, e);
 			}
 		}
 

@@ -1,4 +1,4 @@
-package dev.leivur.lightspot.model;
+package dev.lumenmc.lightspot.model;
 
 import java.util.List;
 

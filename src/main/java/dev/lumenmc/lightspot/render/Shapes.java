@@ -1,4 +1,4 @@
-package dev.leivur.lightspot.render;
+package dev.lumenmc.lightspot.render;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import org.joml.Matrix4f;

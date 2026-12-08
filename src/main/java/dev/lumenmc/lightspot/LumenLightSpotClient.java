@@ -1,9 +1,9 @@
-package dev.leivur.lightspot;
+package dev.lumenmc.lightspot;
 
-import dev.leivur.lightspot.client.Hud;
-import dev.leivur.lightspot.client.Keys;
-import dev.leivur.lightspot.client.Scanner;
-import dev.leivur.lightspot.render.OverlayRenderer;
+import dev.lumenmc.lightspot.client.Hud;
+import dev.lumenmc.lightspot.client.Keys;
+import dev.lumenmc.lightspot.client.Scanner;
+import dev.lumenmc.lightspot.render.OverlayRenderer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -12,13 +12,13 @@ import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public final class LightSpotClient implements ClientModInitializer {
-	public static final String MOD_ID = "lightspot";
+public final class LumenLightSpotClient implements ClientModInitializer {
+	public static final String MOD_ID = "lumenlightspot";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	@Override
 	public void onInitializeClient() {
-		LightSpotConfig.get();
+		LumenLightSpotConfig.get();
 		Keys.init();
 		ClientTickEvents.END_CLIENT_TICK.register(Scanner::tick);
 		LevelRenderEvents.COLLECT_SUBMITS.register(OverlayRenderer::collect);

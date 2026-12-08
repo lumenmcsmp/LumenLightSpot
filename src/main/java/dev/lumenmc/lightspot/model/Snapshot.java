@@ -1,4 +1,4 @@
-package dev.leivur.lightspot.model;
+package dev.lumenmc.lightspot.model;
 
 /**
  * A copy of the blocks around the player, as plain arrays. It holds no Minecraft types, so the

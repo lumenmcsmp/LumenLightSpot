@@ -1,4 +1,4 @@
-package dev.leivur.lightspot.render;
+package dev.lumenmc.lightspot.render;
 
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -7,10 +7,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import dev.leivur.lightspot.LightSpotConfig;
-import dev.leivur.lightspot.client.Scanner;
-import dev.leivur.lightspot.model.Planner;
-import dev.leivur.lightspot.model.Snapshot;
+import dev.lumenmc.lightspot.LumenLightSpotConfig;
+import dev.lumenmc.lightspot.client.Scanner;
+import dev.lumenmc.lightspot.model.Planner;
+import dev.lumenmc.lightspot.model.Snapshot;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
@@ -41,7 +41,7 @@ public final class OverlayRenderer {
 	}
 
 	/** What one frame needs, worked out once and shared by every shape. */
-	private record Frame(LightSpotConfig config, Snapshot snap, Planner.Result plan, boolean[] covered, Vec3 camera) {
+	private record Frame(LumenLightSpotConfig config, Snapshot snap, Planner.Result plan, boolean[] covered, Vec3 camera) {
 	}
 
 	private static Frame frame() {
@@ -62,7 +62,7 @@ public final class OverlayRenderer {
 			}
 		}
 
-		return new Frame(LightSpotConfig.get(), snap, plan, covered, mc.gameRenderer.mainCamera().position());
+		return new Frame(LumenLightSpotConfig.get(), snap, plan, covered, mc.gameRenderer.mainCamera().position());
 	}
 
 	/** Whether a shader pack is running. Iris is optional, so it is asked by name. */
@@ -94,7 +94,7 @@ public final class OverlayRenderer {
 	}
 
 	/** Draw through walls with our own pipelines: only when asked for and no shader pack is running. */
-	private static boolean legacy(LightSpotConfig config) {
+	private static boolean legacy(LumenLightSpotConfig config) {
 		return config.seeThrough && !shadersActive();
 	}
 
@@ -149,14 +149,14 @@ public final class OverlayRenderer {
 	}
 
 	private static boolean tiles(VertexConsumer b, Matrix4f m, Frame f) {
-		LightSpotConfig config = f.config();
+		LumenLightSpotConfig config = f.config();
 		Snapshot snap = f.snap();
-		int dark = LightSpotConfig.parseColor(config.darkColor);
-		int night = LightSpotConfig.parseColor(config.nightColor);
-		int safe = LightSpotConfig.parseColor(config.safeColor);
-		int low = LightSpotConfig.parseColor(config.lowColor);
+		int dark = LumenLightSpotConfig.parseColor(config.darkColor);
+		int night = LumenLightSpotConfig.parseColor(config.nightColor);
+		int safe = LumenLightSpotConfig.parseColor(config.safeColor);
+		int low = LumenLightSpotConfig.parseColor(config.lowColor);
 		float reach = config.gridRadius + 0.5f;
-		int fixed = LightSpotConfig.parseColor(config.coveredColor);
+		int fixed = LumenLightSpotConfig.parseColor(config.coveredColor);
 		Vec3 camera = f.camera();
 		boolean any = false;
 
@@ -198,7 +198,7 @@ public final class OverlayRenderer {
 	}
 
 	private static boolean beams(VertexConsumer b, Matrix4f m, Frame f) {
-		int color = LightSpotConfig.parseColor(f.config().spotColor);
+		int color = LumenLightSpotConfig.parseColor(f.config().spotColor);
 		Vec3 camera = f.camera();
 		int rank = 0;
 
@@ -215,7 +215,7 @@ public final class OverlayRenderer {
 
 	private static boolean outlines(VertexConsumer b, Matrix4f m, Frame f) {
 		Shapes.lineWidth(f.config().lineWidth);
-		int color = LightSpotConfig.parseColor(f.config().spotColor);
+		int color = LumenLightSpotConfig.parseColor(f.config().spotColor);
 		Vec3 camera = f.camera();
 		int rank = 0;
 

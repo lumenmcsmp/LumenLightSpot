@@ -1,12 +1,12 @@
-# LightSpot
+# LumenLightSpot
 
-![LightSpot](docs/thumbnail.png)
+![LumenLightSpot](docs/thumbnail.png)
 
 **Report issues to:** https://github.com/lumenmcsmp/LightSpot/issues
 
 A client-side light overlay for Minecraft 26.3 (Fabric, Java 25) that answers one question: where does the next torch go?
 
-Hold a torch, lantern or any other light source and LightSpot shows:
+Hold a torch, lantern or any other light source and LumenLightSpot shows:
 
 - **A light level grid**, every floor tile near you coloured by its block light, like the light level overlay in MiniHUD: red = 0 (mobs can spawn), orange = 0 but only at night, yellow = 1 to 3, green = 4 and up.
 - **One suggested spot** for the next light, marked with a cyan beam and outline. The tiles it will light turn green.
@@ -14,7 +14,7 @@ Hold a torch, lantern or any other light source and LightSpot shows:
 
 Nothing needs a game option or a command: the overlay turns on by itself when you pick up a light and off when you put it away.
 
-**Requires [LeivurUI](https://github.com/lumenmcsmp/LeivurUI)** (shared GUI library) next to this mod in `mods/`. To build from source, put `leivurui-<version>+26.3.jar` (built from the LeivurUI repo) in `libs/`.
+**Requires [LumenUI](https://github.com/lumenmcsmp/LumenUI)** (shared GUI library) next to this mod in `mods/`. To build from source, put `lumenui-<version>+26.3.jar` (built from the LumenUI repo) in `libs/`.
 
 ## How the spot is chosen
 
@@ -26,7 +26,7 @@ If the dark zone is shallower than that, the deepest tile of it is used. If noth
 
 - `G` cycles the mode: only while holding a light (default), always on, off.
 - The settings are in Mod Menu (optional), or bind **Open settings** in Controls.
-- Everything is also in `config/lightspot.json`: scan radius, grid radius, how far into the dark the light goes, colours, and so on.
+- Everything is also in `config/lumenlightspot.json`: scan radius, grid radius, how far into the dark the light goes, colours, and so on.
 
 ## Limits
 

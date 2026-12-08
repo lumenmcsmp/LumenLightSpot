@@ -1,8 +1,8 @@
 {
 	"schemaVersion": 1,
-	"id": "lightspot",
+	"id": "lumenlightspot",
 	"version": "${version}",
-	"name": "LightSpot",
+	"name": "LumenLightSpot",
 	"description": "A light overlay that tells you where to put the next torch. Hold a torch or lantern and it shows the dark spots where mobs can spawn, the best places to light them with the fewest torches, and the light level you stand in. Client-side only.\n\nIdea inspired by Lighty (Apache-2.0). Report issues to: https://github.com/lumenmcsmp/LightSpot/issues",
 	"authors": [
 		"LumenMC"
@@ -16,10 +16,10 @@
 	"environment": "client",
 	"entrypoints": {
 		"client": [
-			"dev.leivur.lightspot.LightSpotClient"
+			"dev.lumenmc.lightspot.LumenLightSpotClient"
 		],
 		"modmenu": [
-			"dev.leivur.lightspot.client.gui.ModMenuIntegration"
+			"dev.lumenmc.lightspot.client.gui.ModMenuIntegration"
 		]
 	},
 	"depends": {
@@ -27,9 +27,9 @@
 		"minecraft": "26.3",
 		"java": ">=25",
 		"fabric-api": "*",
-		"leivurui": ">=0.1.8"
+		"lumenui": ">=0.3.0"
 	},
-	"icon": "assets/lightspot/icon.png",
+	"icon": "assets/lumenlightspot/icon.png",
 	"suggests": {
 		"modmenu": "*"
 	}
