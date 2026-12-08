@@ -2,7 +2,7 @@
 
 ![LightSpot](docs/thumbnail.png)
 
-**Report issues to:** https://github.com/LeivurGargiulo/LightSpot/issues
+**Report issues to:** https://github.com/lumenmcsmp/LightSpot/issues
 
 A client-side light overlay for Minecraft 26.3 (Fabric, Java 25) that answers one question: where does the next torch go?
 
@@ -14,7 +14,7 @@ Hold a torch, lantern or any other light source and LightSpot shows:
 
 Nothing needs a game option or a command: the overlay turns on by itself when you pick up a light and off when you put it away.
 
-**Requires [LeivurUI](https://github.com/LeivurGargiulo/LeivurUI)** (shared GUI library) next to this mod in `mods/`. To build from source, put `leivurui-<version>+26.3.jar` (built from the LeivurUI repo) in `libs/`.
+**Requires [LeivurUI](https://github.com/lumenmcsmp/LeivurUI)** (shared GUI library) next to this mod in `mods/`. To build from source, put `leivurui-<version>+26.3.jar` (built from the LeivurUI repo) in `libs/`.
 
 ## How the spot is chosen
 
